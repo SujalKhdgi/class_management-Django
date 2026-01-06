@@ -1,0 +1,43 @@
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.swp
+*.swo
+*.sqlite3
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Django
+*.log
+*.pot
+*.py[cod]
+*.db
+*.sqlite3
+*.mo
+*.pyc
+media/
+staticfiles/
+.DS_Store
+
+# PyCharm / VSCode
+.idea/
+.vscode/
+
+# Environment variables
+.env
+
+# Mac / Linux
+*.DS_Store
+
+# Node (if using npm)
+node_modules/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
