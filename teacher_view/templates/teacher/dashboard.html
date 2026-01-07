@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Teacher Dashboard</h2>
+    <p>Employee ID: {{ teacher.employee_id }}</p>
+    <p>Name: {{ teacher.name }}</p>
+    <p>Email: {{ teacher.email }}</p>
+    <p>Department: {{ teacher.department }}</p>
+
+    <h3>Your Subjects</h3>
+    <ul>
+        {% for subject in subjects %}
+            <li>
+                {{ subject.name }} -
+                <a href="{% url 'add_marks' subject.id %}">Add Marks</a> |
+                <a href="{% url 'add_attendance' subject.id %}">Add Attendance</a>
+            </li>
+        {% empty %}
+            <li>No subjects yet</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'create_subject' %}">Create New Subject</a><br>
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>

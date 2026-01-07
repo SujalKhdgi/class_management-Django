@@ -1,13 +1,12 @@
 from django.db import models
+from login.models import Profile
 from django.contrib.auth.models import User
 
-
-# Create your models here.
-
-class teacher(models.Model):
-    user=models.OneToOneField(User, on_delete=models.CASCADE)
-    department=models.CharField(max_length=100)
-    designation=models.CharField(max_length=100)
+class Teacher(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=15)
 
     def __str__(self):
-        return self.user.username
+        return f"{self.employee_id} - {self.name}"

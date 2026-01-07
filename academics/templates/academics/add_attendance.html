@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Add Attendance for {{ subject.name }}</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Student:</label>
+        <select name="student">
+            {% for student in students %}
+                <option value="{{ student.id }}">{{ student.roll_no }} - {{ student.name }}</option>
+            {% endfor %}
+        </select><br>
+        <label>Present:</label><input type="checkbox" name="present"><br>
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>
